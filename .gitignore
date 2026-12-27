@@ -1,0 +1,17 @@
+# Quartus build files (the finished design, q42.sof, is kept)
+fpga/db/
+fpga/incremental_db/
+fpga/.qsys_edit/
+fpga/output_files/*
+!fpga/output_files/q42.sof
+fpga/build.log
+fpga/c5_pin_model_dump.txt
+fpga/*.qws
+# compiled programs
+sw/q42run
+sim/obj/
+sim/q42sim
+sim/*.o
+# Python
+.venv/
+__pycache__/

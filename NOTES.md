@@ -1,6 +1,6 @@
 # q42: quantum emulator on the DE1-SoC, findings before building (2026-12-27)
 
-Update: option A was chosen and built the same day, see README.md. The sizing below is from before the build;
+Update: the state-vector processor (option A) was chosen and built the same day, see README.md. The sizing below is from before the build;
 the built version has 1 lane at 50 MHz, not 8 lanes at 100 MHz.
 
 ## Checked on this machine and board
@@ -29,12 +29,10 @@ the built version has 1 lane at 50 MHz, not 8 lanes at 100 MHz.
 - p-bits on FPGA: https://arxiv.org/abs/1712.04166
 - PC model of 10 p-bits on a 22-edge max-cut: the four most frequent answers were all optimal (17 edges).
 
-## Odd-is-grey puzzle on option A (paper study)
-Assumes a 4x4 sudoku (digits 1-4) where grey cells are odd. Toon has not confirmed that this is the puzzle.
+## Memory, as built
+- 363 of 397 M10K blocks: 288 amplitudes, 64 program, 8 measurement results, 2 display counts, 1 delay buffer.
+- 17 qubits would fit only with 15 bits per number (long circuits fail in a PC model) or with real numbers only.
 
-- **If grey = odd and white = even:** each blank cell needs 1 qubit. Clues are checked directly on the answer qubits, and two blanks that must differ cost 1 check qubit.
-  Random search found a puzzle with 10 blanks, 6 clues and one solution in 14 qubits (10 answer + 4 check). Grover needs 25 steps; calculated success chance 99.95% per run.
-- **If white cells may hold any digit:** a white blank needs 2 qubits, and clue checks cost qubits too. Best found: 6 blanks in 14 qubits.
-- An empty grid does not work: it needs 16 answer + 16 to 24 check qubits, and has 4 or 16 solutions in the patterns tried.
-- These are the best cases found by random search, not proven maximums. The counts assume the FPGA has a built-in multi-controlled phase gate, which needs no helper qubits.
-- 10 blanks is only 1,024 combinations, so this is a demonstration, not a speed gain.
+## Grey is Odd puzzles
+- See README.md. A 4x4 needs 14 qubits: 9 choices, 4 to count passed checks, 1 helper.
+- A 7x7 leaves 24 free choices after all odd/even rules, too many for 16 qubits.
