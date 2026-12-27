@@ -45,3 +45,7 @@ checks (`noise_test.py`), but this is not a certified random generator.
 
 The PC uses the odd/even part of the row and column counts to reduce 16 cells to 9 choices. The FPGA
 searches those 512 candidates and checks the counts and regions itself (`greyodd.py`).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
