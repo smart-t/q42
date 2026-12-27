@@ -1,0 +1,29 @@
+
+State Machine - |q42_top|q42_core:core|st
+Name st.S_NEXT st.S_REC3 st.S_REC2 st.S_REC1 st.S_SCAN st.S_DRAW st.S_HCLR st.S_NWAIT st.S_NORM st.S_DRAIN st.S_GATE st.S_FETCH st.S_CLEAR st.S_IDLE 
+st.S_IDLE 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+st.S_CLEAR 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
+st.S_FETCH 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
+st.S_GATE 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
+st.S_DRAIN 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
+st.S_NORM 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
+st.S_NWAIT 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
+st.S_HCLR 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
+st.S_DRAW 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
+st.S_SCAN 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
+st.S_REC1 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
+st.S_REC2 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
+st.S_REC3 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
+st.S_NEXT 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |q42_top|axi_bus:axi|rstate
+Name rstate.00 rstate.10 rstate.01 
+rstate.00 0 0 0 
+rstate.01 1 0 1 
+rstate.10 1 1 0 
+
+State Machine - |q42_top|axi_bus:axi|wstate
+Name wstate.00 wstate.10 wstate.01 
+wstate.00 0 0 0 
+wstate.01 1 0 1 
+wstate.10 1 1 0 

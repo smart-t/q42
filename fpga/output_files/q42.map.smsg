@@ -1,0 +1,1 @@
+Info (10281): Verilog HDL Declaration information at q42_core.v(10): object "NQ" differs only in case from object "nq" in the same scope File: /home/smart-t/Work/fpga/q42/fpga/q42_core.v Line: 10
