@@ -46,6 +46,10 @@ checks (`noise_test.py`), but this is not a certified random generator.
 The PC uses the odd/even part of the row and column counts to reduce 16 cells to 9 choices. The FPGA
 searches those 512 candidates and checks the counts and regions itself (`greyodd.py`).
 
+`puzzles/grey-5x5.json` (size 5, seed 16) is a larger sample. For 5x5 the PC also solves the odd/even rules
+of the regions, because otherwise the puzzle does not fit in 16 qubits: 25 cells become 7 to 10 choices.
+The FPGA then checks the row and column counts.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

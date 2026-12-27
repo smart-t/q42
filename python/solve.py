@@ -6,9 +6,12 @@ from q42 import Q42Backend
 args = [a for a in sys.argv[1:] if a not in ("sim", "--hide")]
 puzzle = Puzzle(**json.load(open(args[0])))
 search = Search(puzzle, pc_regions=False)
+if search.qubits > 16:          # larger grids: let the PC solve the odd/even rules of the regions too
+    search = Search(puzzle, pc_regions=True)
 print(puzzle.draw(set()))
 print(f"\n{search.free} free choices = {2**search.free} candidates, {len(search.checks)} checks, "
       f"{search.qubits} qubits, {search.steps} Grover steps")
+if search.qubits > 16: sys.exit("This puzzle does not fit in 16 qubits.")
 backend = Q42Backend(simulate="sim" in sys.argv)
 for steps in (0, search.steps):
     t = time.time()
