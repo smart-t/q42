@@ -16,13 +16,20 @@ Without a board, `./build.sh sim` and the `sim` option below are enough.
 ## Use
 
     ./build.sh deploy                     # build, load the FPGA, copy the ARM program (about a minute)
-    ./build.sh load                       # after a power cycle: load the FPGA again
+    ./build.sh load                       # only load the FPGA; lost when the power goes off
+    ./build.sh flash                      # write it to the flash chip, so the board starts with q42
     cd python
     ../.venv/bin/python bell.py           # Bell state and entanglement test
     ../.venv/bin/python grover.py 10 777  # search 777 among 1,024 numbers
     ../.venv/bin/python test_core.py board  # compare with exact results
 
 Add `sim` to `bell.py`, `grover.py` and `solve.py` to run on a simulated core (`./build.sh sim` first).
+
+`flash` overwrites what the board loads at power-on. Save that first, and restore it with the second line
+(FPGA is device 2 in the JTAG chain, `quartus_pgm` is in Quartus' `bin`):
+
+    quartus_pgm -m jtag -o "ei;backup/flash-original-EPCS128.jic;EPCS128@2"
+    quartus_pgm -m jtag -o "pvi;backup/flash-original-EPCS128.jic@2"
 
 On the board: **KEY0** measures once, **KEY1** measures many times. The displays show
 the most frequent outcome in hex and the LEDs show the same outcome in bits (LEDR0 = qubit 0). After loading, the

@@ -15,3 +15,5 @@ sim/*.o
 # Python
 .venv/
 __pycache__/
+# backup of the board's original flash contents
+backup/
